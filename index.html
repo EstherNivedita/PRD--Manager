@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRD Command Center</title>
+  <meta name="description" content="AI-powered PRD management for product teams — create, review, and ship features faster." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-icon">🚀</div>
+      <div>
+        <div class="logo-text">PRD Command</div>
+        <div class="logo-sub">Product · Review · Ship</div>
+      </div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-label">Overview</div>
+      <div class="nav-item active" id="nav-dashboard" onclick="navigate('dashboard')">
+        <span class="nav-icon">📊</span> Dashboard
+      </div>
+      <div class="nav-item" id="nav-prds" onclick="navigate('prds')">
+        <span class="nav-icon">📄</span> All PRDs
+        <span class="nav-badge" id="prd-count-badge">0</span>
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Actions</div>
+      <div class="nav-item" onclick="openNewPrdModal()">
+        <span class="nav-icon">✨</span> New PRD
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Workspace</div>
+      <div class="nav-item" id="nav-team" onclick="navigate('team')">
+        <span class="nav-icon">👥</span> Team
+      </div>
+      <div class="nav-item" id="nav-settings" onclick="navigate('settings')">
+        <span class="nav-icon">⚙️</span> Settings
+      </div>
+    </div>
+  </nav>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<div id="main">
+  <div id="topbar">
+    <div class="topbar-left">
+      <h1 id="page-title">Dashboard</h1>
+      <p id="page-sub">Overview of all your product requirements</p>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-primary" onclick="openNewPrdModal()">✨ New PRD</button>
+    </div>
+  </div>
+  <div id="content"><!-- rendered by JS --></div>
+</div>
+
+<!-- ═══ MODAL CONTAINER ═══ -->
+<div id="modal-container"></div>
+
+<!-- ═══ TOAST ═══ -->
+<div id="toast-container"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
